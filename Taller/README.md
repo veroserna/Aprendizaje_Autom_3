@@ -8,13 +8,16 @@ Cuaderno de Jupyter que compara modelos de pronóstico (regresiones lineales con
 
 | Archivo | Descripción |
 | --- | --- |
-| `pronostico_ocupados_13_ciudades.ipynb` | Cuaderno principal con el análisis completo |
+| `pronostico_ocupados_13_ciudades.ipynb` | Ejercicio 1: regresión, promedios móviles y ETS con validación cronológica |
+| `parte1_parte2_arima_ventanas.ipynb` | Ejercicio 2 (un solo cuaderno). Parte 1: Auto-ARIMA, supuestos y comparación en la partición fija (entrenamiento hasta 2018-12, prueba 2019-01 a 2019-06). Parte 2: ventana expansiva (73 orígenes, horizontes 1 a 6) |
+| `resultados_ejercicio1_validacion.csv` | Resultados de validación del ejercicio 1 (todos los modelos), usados por los cuadernos nuevos |
+| `pronosticos_ventana_expansiva.csv` | Pronósticos por origen y horizonte generados por la Parte 2 |
 | `datosEmpleo.xlsx` | Fuente de datos (hoja `Hoja1`, columnas `mes` y `Ocupados`) |
 | `requirements.txt` | Dependencias de Python |
 
 ## Requisitos
 
-- Python 3.10 o superior
+- Python 3.10 a 3.13. `pmdarima` y `statsmodels` no se probaron con versiones alfa de Python (por ejemplo 3.16).
 - Las dependencias listadas en `requirements.txt`
 
 ## Instalación
@@ -41,7 +44,7 @@ pip install -r requirements.txt
 
    ```bash
    git clone https://github.com/veroserna/Aprendizaje_Autom_3.git
-   cd Aprendizaje_Autom_3
+   cd Aprendizaje_Autom_3/Taller
    ```
 
 2. Deja `datosEmpleo.xlsx` junto al cuaderno (ya viene en el repo). También puedes:
@@ -59,12 +62,15 @@ pip install -r requirements.txt
 3. Abre y ejecuta el cuaderno:
 
    ```bash
-   jupyter notebook pronostico_ocupados_13_ciudades.ipynb
+   jupyter notebook parte1_parte2_arima_ventanas.ipynb
    ```
 
    o con JupyterLab / VS Code. Ejecuta las celdas en orden (*Run All*): no requiere ningún ajuste de rutas.
 
-## Estructura del análisis
+## Ejercicio 2 (Auto-ARIMA y ventanas expansivas)
+La Parte 1 usa `pmdarima.auto_arima` estacional (m = 12). En la Parte 2 se comparan Auto-ARIMA/AIC y ARIMA con optimización bayesiana en los mismos orígenes. La búsqueda bayesiana emplea únicamente el historial disponible en cada origen y tres cortes expansivos internos de seis meses; intenta 20 configuraciones (ocho iniciales aleatorias y doce propuestas por mejora esperada). Si una configuración produce pronósticos no finitos, se descarta y se contabiliza en los resultados, sin participar en la selección. Los otros 33 modelos del ejercicio 1 mantienen su configuración fija. La búsqueda adicional hace que la ejecución tarde más que la versión anterior.
+
+## Estructura del análisis del ejercicio 1
 
 1. **Carga y validación de datos** — verifica columnas, duplicados y faltantes; no imputa valores en silencio.
 2. **Exploración básica** — descriptivos y trayectoria de la serie.
