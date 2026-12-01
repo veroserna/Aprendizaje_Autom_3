@@ -9,7 +9,7 @@ Cuaderno de Jupyter que compara modelos de pronóstico (regresiones lineales con
 | Archivo | Descripción |
 | --- | --- |
 | `pronostico_ocupados_13_ciudades.ipynb` | Ejercicio 1: regresión, promedios móviles y ETS con validación cronológica |
-| `parte1_parte2_arima_ventanas.ipynb` | Ejercicio 2 (un solo cuaderno). Parte 1: Auto-ARIMA, supuestos y comparación en la partición fija (entrenamiento hasta 2018-12, prueba 2019-01 a 2019-06). Parte 2: ventana expansiva (73 orígenes, horizontes 1 a 6) |
+| `parte1_parte2_arima_ventanas.ipynb` | Ejercicio 2 (un solo cuaderno). Parte 1: Auto-ARIMA, supuestos y comparación en la partición fija (entrenamiento hasta 2018-12, prueba 2019-01 a 2019-06). Parte 2: Auto-ARIMA/AIC, RandomSearch y búsqueda bayesiana con ventana expansiva (73 orígenes, horizontes 1 a 6) |
 | `resultados_ejercicio1_validacion.csv` | Resultados de validación del ejercicio 1 (todos los modelos), usados por los cuadernos nuevos |
 | `pronosticos_ventana_expansiva.csv` | Pronósticos por origen y horizonte generados por la Parte 2 |
 | `datosEmpleo.xlsx` | Fuente de datos (hoja `Hoja1`, columnas `mes` y `Ocupados`) |
@@ -68,7 +68,7 @@ pip install -r requirements.txt
    o con JupyterLab / VS Code. Ejecuta las celdas en orden (*Run All*): no requiere ningún ajuste de rutas.
 
 ## Ejercicio 2 (Auto-ARIMA y ventanas expansivas)
-La Parte 1 usa `pmdarima.auto_arima` estacional (m = 12). En la Parte 2 se comparan Auto-ARIMA/AIC y ARIMA con optimización bayesiana en los mismos orígenes. La búsqueda bayesiana emplea únicamente el historial disponible en cada origen y tres cortes expansivos internos de seis meses; intenta 20 configuraciones (ocho iniciales aleatorias y doce propuestas por mejora esperada). Si una configuración produce pronósticos no finitos, se descarta y se contabiliza en los resultados, sin participar en la selección. Los otros 33 modelos del ejercicio 1 mantienen su configuración fija. La búsqueda adicional hace que la ejecución tarde más que la versión anterior.
+La Parte 1 usa `pmdarima.auto_arima` estacional (m = 12). En la Parte 2 se comparan Auto-ARIMA/AIC, RandomSearch y ARIMA con optimización bayesiana en los mismos orígenes. Las dos búsquedas manuales usan el historial disponible en cada origen, los mismos tres cortes expansivos internos de seis meses y 20 intentos únicos. Comparten ocho configuraciones iniciales aleatorias; después, la bayesiana propone doce por mejora esperada y RandomSearch elige doce más al azar. Las configuraciones con fallos numéricos de ajuste o pronósticos no finitos se descartan, contabilizan y reportan, sin participar en la selección. Los otros 33 modelos del ejercicio 1 mantienen su configuración fija. La evaluación adicional aumenta el tiempo de ejecución.
 
 ## Estructura del análisis del ejercicio 1
 
