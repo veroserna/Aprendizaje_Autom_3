@@ -67,9 +67,6 @@ pip install -r requirements.txt
 
    o con JupyterLab / VS Code. Ejecuta las celdas en orden (*Run All*): no requiere ningún ajuste de rutas.
 
-## Ejercicio 2 (Auto-ARIMA y ventanas expansivas)
-La Parte 1 usa `pmdarima.auto_arima` estacional (m = 12). En la Parte 2 se comparan Auto-ARIMA/AIC, RandomSearch y ARIMA con optimización bayesiana en los mismos orígenes. Las dos búsquedas manuales usan el historial disponible en cada origen, los mismos tres cortes expansivos internos de seis meses y 20 intentos únicos. Comparten ocho configuraciones iniciales aleatorias; después, la bayesiana propone doce por mejora esperada y RandomSearch elige doce más al azar. Las configuraciones con fallos numéricos de ajuste o pronósticos no finitos se descartan, contabilizan y reportan, sin participar en la selección. Los otros 33 modelos del ejercicio 1 mantienen su configuración fija. La evaluación adicional aumenta el tiempo de ejecución.
-
 ## Estructura del análisis del ejercicio 1
 
 1. **Carga y validación de datos** — verifica columnas, duplicados y faltantes; no imputa valores en silencio.
@@ -81,3 +78,8 @@ La Parte 1 usa `pmdarima.auto_arima` estacional (m = 12). En la Parte 2 se compa
 7. **Diagnóstico de residuos** — batería de pruebas de clase sobre la mejor regresión y sobre el modelo ETS ganador.
 8. **Pronóstico de seis meses** — valores puntuales con intervalos de predicción del 95 %.
 9. **Conclusión y limitaciones**.
+
+## Ejercicio 2 (Auto-ARIMA y ventanas expansivas)
+1. Adiciona el uso de auto Arima `pmdarima.auto_arima` estacional (m = 12).
+2. Se comparan Auto-ARIMA/AIC, RandomSearch y ARIMA con optimización bayesiana en los mismos orígenes. Las dos búsquedas manuales usan el historial disponible en cada origen, los mismos tres cortes expansivos internos de seis meses y 20 intentos únicos. Comparten ocho configuraciones iniciales aleatorias; después, la bayesiana propone doce por mejora esperada y RandomSearch elige doce más al azar. Las configuraciones con fallos numéricos de ajuste o pronósticos no finitos se descartan, contabilizan y reportan, sin participar en la selección. Los otros 33 modelos del ejercicio 1 mantienen su configuración fija. La evaluación adicional aumenta el tiempo de ejecución.
+
